@@ -1,0 +1,224 @@
+{
+  "dataset": {
+    "rows": 1000,
+    "nodes": 25,
+    "classes": {
+      "post_emergency": 117,
+      "normal": 723,
+      "emergency": 160
+    },
+    "interval_hours": 1
+  },
+  "dataset_sha256": "838a921d0136ef925c2fc622264bffe1e294f2980129269226499552cddbbaf2",
+  "seed": 42,
+  "train_rows": 800,
+  "test_rows": 200,
+  "test_nodes": [
+    2,
+    6,
+    11,
+    18,
+    24
+  ],
+  "split": "grouped_by_node; saved models fitted only on 800 training rows",
+  "features": [
+    "U_shin_kV",
+    "3U0_kV",
+    "3I0_A",
+    "I_vvod_A",
+    "P_vvod_MW",
+    "Q_vvod_MVAr",
+    "cos_phi",
+    "f_Hz",
+    "T_tr_C",
+    "load_pct",
+    "sw_vvod_pos",
+    "sw_sect_pos",
+    "voltage_in_1",
+    "voltage_in_2",
+    "avr_srabotal",
+    "mtz_srabotal",
+    "gas_protect",
+    "arc_protect",
+    "earth_fault",
+    "overheat_tr",
+    "controller_fault",
+    "node_type_ТП-1",
+    "node_type_ТП-2"
+  ],
+  "versions": {
+    "python": "3.14.5",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0"
+  },
+  "models": {
+    "lightgbm": {
+      "accuracy": 0.985,
+      "f1_weighted": 0.9848905180840665,
+      "classes": [
+        "normal",
+        "post_emergency",
+        "emergency"
+      ],
+      "confusion_matrix": [
+        [
+          138,
+          1,
+          0
+        ],
+        [
+          2,
+          26,
+          0
+        ],
+        [
+          0,
+          0,
+          33
+        ]
+      ],
+      "classification_report": {
+        "emergency": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 33.0
+        },
+        "normal": {
+          "precision": 0.9857142857142858,
+          "recall": 0.9928057553956835,
+          "f1-score": 0.989247311827957,
+          "support": 139.0
+        },
+        "post_emergency": {
+          "precision": 0.9629629629629629,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.9454545454545454,
+          "support": 28.0
+        },
+        "accuracy": 0.985,
+        "macro avg": {
+          "precision": 0.9828924162257495,
+          "recall": 0.9737923946557041,
+          "f1-score": 0.9782339524275008,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.9848862433862435,
+          "recall": 0.985,
+          "f1-score": 0.9848905180840665,
+          "support": 200.0
+        }
+      },
+      "feature_importances": {
+        "U_shin_kV": 620.0,
+        "3U0_kV": 443.0,
+        "3I0_A": 585.0,
+        "I_vvod_A": 904.0,
+        "P_vvod_MW": 277.0,
+        "Q_vvod_MVAr": 335.0,
+        "cos_phi": 171.0,
+        "f_Hz": 64.0,
+        "T_tr_C": 637.0,
+        "load_pct": 1081.0,
+        "sw_vvod_pos": 347.0,
+        "sw_sect_pos": 317.0,
+        "voltage_in_1": 380.0,
+        "voltage_in_2": 274.0,
+        "avr_srabotal": 399.0,
+        "mtz_srabotal": 27.0,
+        "gas_protect": 12.0,
+        "arc_protect": 2.0,
+        "earth_fault": 20.0,
+        "overheat_tr": 175.0,
+        "controller_fault": 72.0,
+        "node_type_ТП-1": 15.0,
+        "node_type_ТП-2": 12.0
+      }
+    },
+    "random_forest": {
+      "accuracy": 0.98,
+      "f1_weighted": 0.9800833361795143,
+      "classes": [
+        "normal",
+        "post_emergency",
+        "emergency"
+      ],
+      "confusion_matrix": [
+        [
+          136,
+          1,
+          2
+        ],
+        [
+          0,
+          28,
+          0
+        ],
+        [
+          1,
+          0,
+          32
+        ]
+      ],
+      "classification_report": {
+        "emergency": {
+          "precision": 0.9411764705882353,
+          "recall": 0.9696969696969697,
+          "f1-score": 0.9552238805970149,
+          "support": 33.0
+        },
+        "normal": {
+          "precision": 0.9927007299270073,
+          "recall": 0.9784172661870504,
+          "f1-score": 0.9855072463768116,
+          "support": 139.0
+        },
+        "post_emergency": {
+          "precision": 0.9655172413793104,
+          "recall": 1.0,
+          "f1-score": 0.9824561403508771,
+          "support": 28.0
+        },
+        "accuracy": 0.98,
+        "macro avg": {
+          "precision": 0.966464813964851,
+          "recall": 0.9827047452946734,
+          "f1-score": 0.9743957557749012,
+          "support": 200.0
+        },
+        "weighted avg": {
+          "precision": 0.9803935387394325,
+          "recall": 0.98,
+          "f1-score": 0.9800833361795143,
+          "support": 200.0
+        }
+      },
+      "feature_importances": {
+        "U_shin_kV": 0.0820862261285626,
+        "3U0_kV": 0.046680395221045175,
+        "3I0_A": 0.05014804642761035,
+        "I_vvod_A": 0.06922981286751269,
+        "P_vvod_MW": 0.01756833121637619,
+        "Q_vvod_MVAr": 0.018592069527532135,
+        "cos_phi": 0.014438303714445955,
+        "f_Hz": 0.004466633853081861,
+        "T_tr_C": 0.04229262976396587,
+        "load_pct": 0.08629444138657169,
+        "sw_vvod_pos": 0.14727325071625996,
+        "sw_sect_pos": 0.10094268456572425,
+        "voltage_in_1": 0.062346033621927276,
+        "voltage_in_2": 0.11637967090515101,
+        "avr_srabotal": 0.09727112568461369,
+        "mtz_srabotal": 0.00847481049609907,
+        "gas_protect": 0.0022553865746498445,
+        "arc_protect": 0.001884708834855216,
+        "earth_fault": 0.010075703505010582,
+        "overheat_tr": 0.013958987897257137,
+        "controller_fault": 0.0021082620151293475,
+        "node_type_ТП-1": 0.002871443137478327,
+        "node_type_ТП-2": 0.0023610419391396358
+      }
+    }
+  }
+}

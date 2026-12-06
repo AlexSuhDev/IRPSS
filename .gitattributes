@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.pyw text eol=lf
+*.json text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+data/*.txt -text
+*.joblib binary
+*.png binary
