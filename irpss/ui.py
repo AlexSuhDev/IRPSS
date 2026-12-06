@@ -1,4 +1,4 @@
-"""Рабочая форма диспетчера: схема сети и вкладки, без дочерних окон."""
+"""Рабочее окно диспетчера."""
 import csv
 import json
 import math
@@ -816,7 +816,8 @@ class App(tk.Tk):
                                          item.min_voltage_kv, item.max_loading_pct])
             else:
                 report = {**self.run_data, "alternatives": [a.to_dict() for a in self.run_data["alternatives"]],
-                          "selected_rank": self.selected_rank, "notice": "Прототип; электрические параметры сети заданы для эмуляции"}
+                          "selected_rank": self.selected_rank,
+                          "notice": "Расчёт по упрощённой модели с заданными параметрами сети"}
                 destination.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
             self._set_status(f"Отчёт сохранён: {destination}")
         except OSError as error:

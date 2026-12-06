@@ -1,4 +1,4 @@
-"""Пояснения показаний; правила не подменяют прогноз классификатора."""
+"""Диагностика отклонений телеизмерений и сигналов защиты."""
 from .dataset import LABELS
 
 
@@ -33,5 +33,5 @@ def diagnose(row) -> list[dict]:
     if not findings:
         findings.append({"parameter": "model", "label": "Совокупность признаков", "value": None,
                          "unit": "", "rule": "прогноз модели", "severity": 0,
-                         "description": "Одиночный параметр по правилам эмулятора не выделен"})
+                         "description": "Причина по отдельным уставкам не определена"})
     return sorted(findings, key=lambda x: -x["severity"])

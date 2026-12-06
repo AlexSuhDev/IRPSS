@@ -1,10 +1,10 @@
-"""Запуск: python main.py [train|check|demo]. Без аргументов открывается интерфейс."""
+"""Запуск приложения и команды работы с моделями."""
 import argparse
 import json
 
 
 def main():
-    parser = argparse.ArgumentParser(description="IRPSS — эмулятор управления электрической сетью")
+    parser = argparse.ArgumentParser(description="ИРПСС — анализ режима электрической сети")
     parser.add_argument("command", choices=("gui", "train", "check", "demo"), nargs="?", default="gui")
     parser.add_argument("--scenario", choices=("earth", "short", "overload", "double", "normal"), default="earth")
     parser.add_argument("--mode", choices=("demo", "lightgbm", "random_forest"), default="demo")

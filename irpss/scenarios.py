@@ -23,7 +23,7 @@ def make_scenario(dataset, key="earth", nodes=DEFAULT_NODES):
     if not scenario["faults"].issubset(nodes):
         raise ValueError("Добавьте аварийные узлы сценария в список наблюдаемых")
     result = []
-    # Общая ось времени эмуляции. Исходные время и номер строки сохраняются отдельно.
+    # Исходные время и номер строки хранятся отдельно от времени сценария.
     start = datetime(2026, 12, 6, 10, 0)
     for node in sorted(nodes):
         candidates = [r for r in dataset if r["node_id"] == node]
@@ -37,7 +37,6 @@ def make_scenario(dataset, key="earth", nodes=DEFAULT_NODES):
             row["injected_fault"] = False
             row["edited"] = False
             if hour == 2 and node in scenario["faults"]:
-                # Берем аварийный срез того же узла из исходного датасета.
                 emergency = [r for r in candidates if r["target"] == "emergency"]
                 fault_kind = "earth" if key == "double" and node == 13 else (
                     "short" if key == "double" else scenario["kind"])

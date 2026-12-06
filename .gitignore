@@ -8,6 +8,5 @@ data/*.sqlite3-*
 reports/*
 !reports/.gitkeep
 source_materials/
-tools/extract_presentation.ps1
 build/
 dist/

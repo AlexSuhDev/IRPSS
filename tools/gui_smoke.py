@@ -1,4 +1,4 @@
-"""Проверка вкладок, фонового ГА, редактора и отсутствия дочерних окон."""
+"""Проверка интерфейса."""
 import json
 import sys
 import tempfile
@@ -123,7 +123,7 @@ def main():
                     app.export_report(Path(temporary) / "report.csv")
                 assert_single_window(app)
                 print(f"{key}: UI passed")
-            # Настоящий прогноз обеих сохраненных моделей в том же интерфейсе.
+            # Проверка обеих моделей.
             for title in ["LightGBM", "Случайный лес"]:
                 app.mode.set(title)
                 app._mode_changed()
